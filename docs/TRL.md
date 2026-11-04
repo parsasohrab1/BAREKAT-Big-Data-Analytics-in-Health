@@ -15,3 +15,10 @@
 
 ## Next steps toward TRL 5
 De-identified data from a partner hospital under an ethics approval and a data-use agreement, the integration tests in CI with PostgreSQL, a measured ETL throughput and a temporal hold-out validation of the models.
+
+## Update 2026-11-04: second run and claim-to-evidence audit
+
+- With `bcrypt==4.0.1` pinned and a local PostgreSQL 16 server: 62 passed, 1 skipped, 1 failed. The failing test (`test_explain_admission_after_training`) stops with "No active readmission model. Train first." It needs a trained model in the database, which the unit-test setup does not create.
+- Integration tests (`tests/integration`, 9 tests) with PostgreSQL only: 1 passed, 1 failed, 7 errors in setup because the S3-compatible object store (localhost:9000) is not reachable. Their result with the full stack is unknown.
+- Audit of the 14 claims of the conference abstract against the code and tests: 5 covered by direct unit tests, 7 covered in part, 2 without a test (note-based ICD extraction; Delta and Iceberg formats). No test trains or runs the readmission, length-of-stay or mortality models. Details: `docs/ARTICLE.md`, Table 2.
+- The level stays at TRL 4 for components.

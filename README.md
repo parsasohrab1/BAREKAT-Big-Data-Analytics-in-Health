@@ -921,3 +921,5 @@ Key production differences:
 - No source code bind mount
 - `restart: unless-stopped`
 - PostgreSQL only on the internal Docker network (no public exposure)
+
+- [Manuscript and claim-to-evidence audit](docs/ARTICLE.md)
