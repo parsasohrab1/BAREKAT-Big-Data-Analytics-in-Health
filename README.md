@@ -2,6 +2,8 @@
 
 A health big data analytics platform for processing and analyzing EHR data, laboratory data, medical images (DICOM) and real-time clinical events (HL7/FHIR).
 
+> Requirements: [SRS](docs/SRS.md) · [BRS](docs/BRS.md) · [TRL](docs/TRL.md)
+
 > **Roadmap:** Genomic data and wearable devices are not implemented in the current version.
 
 ## Infrastructure Architecture
