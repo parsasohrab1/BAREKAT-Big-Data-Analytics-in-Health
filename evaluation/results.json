@@ -1,0 +1,114 @@
+{
+  "package": "barekat",
+  "maturity_level": 5,
+  "evaluated_at_utc": "2026-12-21T12:03:49Z",
+  "public_data": {
+    "mimic_iii_demo": {
+      "source": "PhysioNet MIMIC-III Clinical Database Demo v1.4",
+      "url": "https://physionet.org/content/mimiciii-demo/1.4/",
+      "licence": "PhysioNet Credentialed Health Data License 1.5.0 (demo subset; open download)",
+      "accessed": "2026-12-21"
+    },
+    "interop_fixtures": {
+      "note": "HL7 v2 ADT and FHIR R4 Bundle generated to align with demo patient/admission IDs; DICOM headers use matching PatientID tags.",
+      "hl7_messages": 80,
+      "fhir_bundle_entries": 497,
+      "dicom_instances": 40
+    },
+    "mimic_converted_rows": {
+      "patients": 67,
+      "admissions": 80,
+      "diagnoses": 500,
+      "lab_results": 800,
+      "mimic_source": "PhysioNet MIMIC-III Clinical Database Demo v1.4"
+    }
+  },
+  "baselines": {
+    "csv_only": {
+      "label": "csv_etl_only",
+      "etl_elapsed_sec": 0.274,
+      "warehouse_rows": {
+        "patients": 67,
+        "admissions": 80,
+        "diagnoses": 500,
+        "lab_results": 800,
+        "dicom_studies": 0
+      },
+      "cross_modal_link_rate": 0.0,
+      "modalities_in_warehouse": 1
+    },
+    "fhir_parse_no_persist": {
+      "label": "fhir_silo_no_warehouse_merge",
+      "fhir_resources_parsed": 497,
+      "fhir_raw_rows_mapped": 363,
+      "fhir_persisted_rows": 0,
+      "fhir_map_latency_ms": 1.99,
+      "fhir_tables": {
+        "patients": 3,
+        "admissions": 10,
+        "diagnoses": 200,
+        "lab_results": 150
+      },
+      "cross_modal_link_rate": 0.0
+    }
+  },
+  "integrated": {
+    "label": "integrated_csv_fhir_dicom_hl7",
+    "pipeline_elapsed_sec": 0.053,
+    "warehouse_rows": {
+      "patients": 70,
+      "admissions": 90,
+      "diagnoses": 700,
+      "lab_results": 950,
+      "dicom_studies": 40
+    },
+    "dicom_metadata_indexed": 40,
+    "fhir": {
+      "fhir_resources_parsed": 497,
+      "fhir_raw_rows_mapped": 363,
+      "fhir_persisted_rows": 363,
+      "fhir_map_latency_ms": 2.04,
+      "fhir_tables": {
+        "patients": 3,
+        "admissions": 10,
+        "diagnoses": 200,
+        "lab_results": 150
+      }
+    },
+    "hl7": {
+      "hl7_messages": 80,
+      "hl7_parse_success": 80,
+      "hl7_parse_success_rate": 1.0,
+      "hl7_patient_id_match_rate": 1.0
+    },
+    "cross_modal": {
+      "patients_in_warehouse": 70,
+      "patients_with_admissions": 68,
+      "patients_csv_admission_dicom": 40,
+      "cross_modal_link_rate": 0.5714,
+      "admission_coverage_rate": 0.9714
+    },
+    "api": {
+      "api_login_ok": 0.0,
+      "api_patients_p50_ms": -1.0,
+      "api_patients_p95_ms": -1.0,
+      "api_skipped": "(psycopg2.errors.InvalidTextRepresentation) invalid input syntax for type inet: \"testclient\"\nLINE 8:             CAST('testclient' AS INET), CAST('{}' AS JSONB)\n                         ^\n\n[SQL: \n        INSERT INTO audit.access_logs (\n            user_id, username, role, action, resource, resource_type, patient_id,\n            http_method, status_code, request_id, user_agent, ip_address, details\n        ) VALUES (\n            %(user_id)s, %(username)s, %(role)s, %(action)s, %(resource)s, %(resource_type)s, %(patient_id)s,\n            %(http_method)s, %(status_code)s, %(request_id)s, %(user_agent)s,\n            CAST(%(ip_address)s AS INET), CAST(%(details)s AS JSONB)\n        )\n        RETURNING log_id\n    ]\n[parameters: {'user_id': 1, 'username': 'admin', 'role': None, 'action': 'login_success', 'resource': '/api/v1/auth/login', 'resource_type': 'auth', 'patient_id': None, 'http_method': None, 'status_code': 200, 'request_id': 'c7d53187-d40e-4ce7-9498-1664da3da747', 'user_agent': 'testclient', 'ip_address': 'testclient', 'details': '{}'}]\n(Background on this error at: https://sqlalche.me/e/21/9h9h)"
+    },
+    "warehouse_query_latency": {
+      "warehouse_join_p50_ms": 0.2,
+      "warehouse_join_p95_ms": 0.22,
+      "warehouse_query_samples": 30
+    }
+  },
+  "primary_metrics": {
+    "cross_modal_link_rate_integrated": 0.5714,
+    "cross_modal_link_rate_csv_only": 0.0,
+    "link_rate_gain_vs_csv_only": 0.5714,
+    "fhir_persisted_rows": 363,
+    "dicom_studies_indexed": 40,
+    "hl7_parse_success_rate": 1.0,
+    "api_patients_p95_ms": -1.0,
+    "warehouse_join_p95_ms": 0.22
+  },
+  "reproduce": "bash scripts/evaluate_public_integration.sh"
+}

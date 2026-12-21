@@ -76,6 +76,15 @@ uvicorn barekat.api.main:app --reload --port 8000
 streamlit run dashboards/app.py
 ```
 
+### Public integration evaluation (maturity level 5)
+
+Reproducible multi-modal evaluation on **PhysioNet MIMIC-III Demo** (CSV warehouse load, FHIR R4 bundle ingest, HL7 v2 parse audit, DICOM metadata index). Requires PostgreSQL (`barekat` user) and Python dependencies from `requirements.txt`.
+
+```bash
+bash scripts/evaluate_public_integration.sh
+# writes evaluation/public_run/results.json and evaluation/public_run/figures/*.png
+```
+
 ### With the Makefile
 
 ```bash

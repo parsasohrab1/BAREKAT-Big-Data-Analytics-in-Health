@@ -1,4 +1,4 @@
-.PHONY: help setup infra observability-up up down staging-up prod-up secure-up db-migrate generate-data sample-dicom ingest-dicom etl etl-full lake lake-spark worker beat faust stream-simulate train api dashboard test test-integration lint clean secrets tls-certs
+.PHONY: help setup infra observability-up up down staging-up prod-up secure-up db-migrate generate-data sample-dicom ingest-dicom etl etl-full lake lake-spark worker beat faust stream-simulate train api dashboard test test-integration eval-public lint clean secrets tls-certs
 
 help:
 	@echo "BAREKAT Health Analytics - Available commands:"
@@ -116,6 +116,9 @@ test:
 
 test-integration:
 	pytest tests/integration -v -m integration
+
+eval-public:
+	bash scripts/evaluate_public_integration.sh
 
 lint:
 	ruff check src tests scripts dashboards
